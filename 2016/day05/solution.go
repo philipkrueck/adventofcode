@@ -1,4 +1,4 @@
-// Package day05 implements 2016 day 5 of Advent of Code
+// Package day05 solves Advent of Code 2016, Day 5.
 package day05
 
 import (

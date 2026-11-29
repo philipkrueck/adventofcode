@@ -1,3 +1,4 @@
+// Package day02 solves Advent of Code 2016, Day 2.
 package day02
 
 import (

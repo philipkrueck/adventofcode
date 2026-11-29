@@ -1,3 +1,4 @@
+// Package year2016 registers all Advent of Code 2016 solutions with the registry.
 package year2016
 
 import (
