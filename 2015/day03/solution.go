@@ -1,3 +1,4 @@
+// Package day03 solves Advent of Code 2015, Day 3.
 package day03
 
 import (

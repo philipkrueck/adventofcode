@@ -1,4 +1,4 @@
-// Package day01 implements the solution to Day 1 of 2015.
+// Package day01 solves Advent of Code 2015, Day 1.
 package day01
 
 import (

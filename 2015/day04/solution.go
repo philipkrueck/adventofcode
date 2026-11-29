@@ -1,4 +1,4 @@
-// Package day04 implements 2015 day 4 of Advent of Code
+// Package day04 solves Advent of Code 2015, Day 4.
 package day04
 
 import (

@@ -1,4 +1,4 @@
-// Package day06 implements 2015 day 6 of Advent of Code
+// Package day06 solves Advent of Code 2015, Day 6.
 package day06
 
 import (
