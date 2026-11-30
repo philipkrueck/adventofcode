@@ -1,14 +1,20 @@
-package day8
+// Package day08 solves Advent of Code 2025, Day 8.
+package day08
 
 import (
 	"cmp"
+	_ "embed"
 	"math"
 	"slices"
 	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 type Point struct {
 	X, Y, Z int
@@ -19,18 +25,34 @@ type PointPair struct {
 	Distance float64
 }
 
-func Part1() int {
-	r := lines.NewReader("day8/input.txt")
-	lines := r.Lines()
-	points := parse(lines)
+func Part1(input string) string {
+	lines := parse.Lines(input)
+	points := parsePoints(lines)
 	pairs := pointPairs(points)
 	sort(pairs)
 	conns := createConns(pairs, 1000)
 	c1, c2, c3 := longest(conns)
-	return c1 * c2 * c3
+
+	return strconv.Itoa(c1 * c2 * c3)
 }
 
-func parse(lines []string) []Point {
+func Part2(input string) string {
+	lines := parse.Lines(input)
+	points := parsePoints(lines)
+	pairs := pointPairs(points)
+	sort(pairs)
+	p := connectAll(pairs, len(points))
+
+	return strconv.Itoa(p.A.X * p.B.X)
+}
+
+func init() {
+	const year, day = 2025, 8
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
+}
+
+func parsePoints(lines []string) []Point {
 	points := make([]Point, len(lines))
 
 	for i, line := range lines {
@@ -133,17 +155,6 @@ func longest(conns [][]Point) (int, int, int) {
 	})
 
 	return connLengths[0], connLengths[1], connLengths[3]
-}
-
-func Part2() int {
-	r := lines.NewReader("day8/input.txt")
-	lines := r.Lines()
-	points := parse(lines)
-	pairs := pointPairs(points)
-	sort(pairs)
-	p := connectAll(pairs, len(points))
-
-	return p.A.X * p.B.X
 }
 
 func connectAll(pairs []PointPair, totalPoints int) PointPair {
