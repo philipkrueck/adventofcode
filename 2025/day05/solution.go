@@ -1,12 +1,18 @@
-package day5
+// Package day05 solves Advent of Code 2025, Day 5.
+package day05
 
 import (
+	_ "embed"
 	"slices"
 	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 type Interval struct {
 	Min, Max int
@@ -29,26 +35,21 @@ func (i Interval) Width() int {
 	return (i.Max - i.Min) + 1
 }
 
-func Part1() int {
-	r := lines.NewReader("day5/input.txt")
-	lines := r.Lines()
-
-	intervals, nums := parseLines(lines)
-
-	return countNumbers(nums, intervals)
+func Part1(input string) string {
+	intervals, nums := parseInput(input)
+	return strconv.Itoa(countNumbers(nums, intervals))
 }
 
-func Part2() int {
-	r := lines.NewReader("day5/input.txt")
-	lines := r.Lines()
-
-	intervals := parseIntervals(lines)
+func Part2(input string) string {
+	intervals, _ := parseInput(input)
 	sortIntervals(intervals)
+	return strconv.Itoa(countWidths(mergeIntervals(intervals)))
+}
 
-	merged := mergeIntervals(intervals)
-	count := countWidths(merged)
-
-	return count
+func init() {
+	const year, day = 2025, 5
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 func countWidths(intervals []Interval) int {
@@ -94,68 +95,31 @@ func sortIntervals(intervals []Interval) {
 	})
 }
 
-func parseIntervals(lines []string) []Interval {
-	intervals := []Interval{}
+// parseInput splits the input into the ranges section and the IDs section,
+// which are separated by a blank line.
+func parseInput(input string) ([]Interval, []int) {
+	rangesPart, idsPart, _ := strings.Cut(input, "\n\n")
 
-	i := 0
-
-	for lines[i] != "" {
-		res := strings.Split(lines[i], "-")
-
-		min, err := strconv.Atoi(res[0])
-		if err != nil {
-			panic("shoudn't fail at this point")
-		}
-		max, err := strconv.Atoi(res[1])
-		if err != nil {
-			panic("shoudn't fail at this point")
-		}
-
-		interval := Interval{min, max}
-		intervals = append(intervals, interval)
-
-		i++
+	var intervals []Interval
+	for _, line := range parse.Lines(rangesPart) {
+		lo, hi, _ := strings.Cut(line, "-")
+		intervals = append(intervals, Interval{mustAtoi(lo), mustAtoi(hi)})
 	}
 
-	return intervals
-}
-
-func parseLines(lines []string) ([]Interval, []int) {
-	intervals, nums := []Interval{}, []int{}
-
-	i := 0
-
-	for lines[i] != "" {
-
-		res := strings.Split(lines[i], "-")
-
-		min, err := strconv.Atoi(res[0])
-		if err != nil {
-			panic("shoudn't fail at this point")
-		}
-		max, err := strconv.Atoi(res[1])
-		if err != nil {
-			panic("shoudn't fail at this point")
-		}
-
-		interval := Interval{min, max}
-		intervals = append(intervals, interval)
-
-		i++
-	}
-
-	i++
-
-	for i < len(lines) {
-		num, err := strconv.Atoi(lines[i])
-		if err != nil {
-			panic("shouldn't panic here")
-		}
-		nums = append(nums, num)
-		i++
+	var nums []int
+	for _, line := range parse.Lines(idsPart) {
+		nums = append(nums, mustAtoi(line))
 	}
 
 	return intervals, nums
+}
+
+func mustAtoi(s string) int {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		panic(err)
+	}
+	return n
 }
 
 func countNumbers(nums []int, intervals []Interval) int {
