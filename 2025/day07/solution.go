@@ -1,17 +1,43 @@
-package day7
+// Package day07 solves Advent of Code 2025, Day 7.
+package day07
 
 import (
+	_ "embed"
 	"fmt"
+	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
 
-func Part1() int {
-	r := lines.NewReader("day7/input.txt")
-	lines := r.ByteLines()
+//go:embed input.txt
+var rawInput string
 
-	return countSplits(lines)
+func Part1(input string) string {
+	var grid [][]byte
+
+	for line := range parse.LinesSeq(input) {
+		grid = append(grid, []byte(line))
+	}
+
+	return strconv.Itoa(countSplits(grid))
+}
+
+func Part2(input string) string {
+	lines := parse.Lines(input)
+
+	grid := parseGrid(lines)
+
+	transform(grid)
+
+	return strconv.Itoa(sum(grid[len(grid)-1]))
+}
+
+func init() {
+	const year, day = 2025, 7
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 func countSplits(lines [][]byte) int {
@@ -61,17 +87,6 @@ func toStr(bytes [][]byte) string {
 	return fmt.Sprintf("%s\n\n", joined)
 }
 
-func Part2() int {
-	r := lines.NewReader("day7/input.txt")
-	lines := r.Lines()
-
-	grid := parse(lines)
-
-	transform(grid)
-
-	return sum(grid[len(grid)-1])
-}
-
 func print(grid [][]int) {
 	for _, line := range grid {
 		for _, n := range line {
@@ -81,7 +96,7 @@ func print(grid [][]int) {
 	}
 }
 
-func parse(lines []string) [][]int {
+func parseGrid(lines []string) [][]int {
 	grid := make([][]int, len(lines))
 	for i, line := range lines {
 		row := make([]int, len(line))
