@@ -1,3 +1,4 @@
+// Package year2022 registers all Advent of Code 2022 solutions with the registry.
 package year2022
 
 import (
