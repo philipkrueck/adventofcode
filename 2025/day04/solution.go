@@ -1,12 +1,18 @@
-package day4
+// Package day04 solves Advent of Code 2025, Day 4.
+package day04
 
 import (
-	"fmt"
+	_ "embed"
 	"slices"
+	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 func convertToGrid(lines []string) Grid {
 	grid := Grid(make([][]rune, len(lines)))
@@ -31,22 +37,26 @@ func (g Grid) Printable() string {
 	return printable
 }
 
-func Part1() int {
-	r := lines.NewReader("day4/input.txt")
-	lines := r.Lines()
+func Part1(input string) string {
+	lines := parse.Lines(input)
 
 	grid := convertToGrid(lines)
 
-	return grid.CountAccessible()
+	return strconv.Itoa(grid.CountAccessible())
 }
 
-func Part2() int {
-	r := lines.NewReader("day4/input.txt")
-	lines := r.Lines()
+func Part2(input string) string {
+	lines := parse.Lines(input)
 
 	grid := convertToGrid(lines)
 
-	return grid.RemovePossible()
+	return strconv.Itoa(grid.RemovePossible())
+}
+
+func init() {
+	const year, day = 2025, 4
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 type Index struct {
@@ -67,8 +77,8 @@ func (g Grid) RemovePossible() int {
 	removed := g.RemoveAccessible()
 
 	for !slices.Equal(removed, prevRemoved) {
-		fmt.Printf("Removed %v rolls of paper:\n", (len(removed)))
-		fmt.Printf("%v\n\n\n", g.Printable())
+		// fmt.Printf("Removed %v rolls of paper:\n", (len(removed)))
+		// fmt.Printf("%v\n\n\n", g.Printable())
 
 		count += len(removed)
 		prevRemoved = removed
