@@ -1,13 +1,18 @@
-// Package day10 implements day10 of 2025 aoc
+// Package day10 solves Advent of Code 2025, Day 10.
 package day10
 
 import (
+	_ "embed"
 	"slices"
 	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 type MachineConfig struct {
 	Light   []bool
@@ -23,23 +28,27 @@ type JoltageNode struct {
 	State []int
 }
 
-func Part1() int {
-	r := lines.NewReader("day10/test-input.txt")
-	lines := r.Lines()
-	configs := parse(lines)
+func Part1(input string) string {
+	lines := parse.Lines(input)
+	configs := parseConfig(lines)
 
-	return minPressesLights(configs)
+	return strconv.Itoa(minPressesLights(configs))
 }
 
-func Part2() int {
-	r := lines.NewReader("day10/input.txt")
-	lines := r.Lines()
-	configs := parse(lines)
+func Part2(input string) string {
+	lines := parse.Lines(input)
+	configs := parseConfig(lines)
 
-	return minPressesJoltages(configs)
+	return strconv.Itoa(minPressesJoltages(configs))
 }
 
-func parse(lines []string) []MachineConfig {
+func init() {
+	const year, day = 2025, 10
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
+}
+
+func parseConfig(lines []string) []MachineConfig {
 	configs := []MachineConfig{}
 	for _, line := range lines {
 		configs = append(configs, parseLine(line))
