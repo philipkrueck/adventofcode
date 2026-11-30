@@ -1,4 +1,4 @@
-// Package dayxx implements 2020 day x of Advent of Code
+// Package dayxx solves Advent of Code 2020, Day x.
 package dayxx
 
 import (
