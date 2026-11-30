@@ -1,4 +1,4 @@
-// Package dayxx implements 2017 day xx of Advent of Code
+// Package dayxx solves Advent of Code 2017, Day x.
 package dayxx
 
 import (

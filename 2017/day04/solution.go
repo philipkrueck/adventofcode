@@ -1,4 +1,4 @@
-// Package day04 implements 2017 day 4 of Advent of Code
+// Package day04 solves Advent of Code 2017, Day 4.
 package day04
 
 import (

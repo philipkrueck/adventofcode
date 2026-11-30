@@ -1,4 +1,4 @@
-// Package day02 implements 2017 day 2 of Advent of Code
+// Package day02 solves Advent of Code 2017, Day 2.
 package day02
 
 import (
