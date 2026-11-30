@@ -1,31 +1,44 @@
+// Package day11 solves Advent of Code 2025, Day 11.
 package day11
 
 import (
+	_ "embed"
+	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
 
-func Part1() int {
-	r := lines.NewReader("day11/input.txt")
-	lines := r.Lines()
-	conns := parse(lines)
+//go:embed input.txt
+var rawInput string
+
+func Part1(input string) string {
+	lines := parse.Lines(input)
+
+	conns := parseConns(lines)
 	cache := make(map[string]int)
 
-	return countPaths(conns, "you", cache)
+	return strconv.Itoa(countPaths(conns, "you", cache))
 }
 
-func Part2() int {
-	r := lines.NewReader("day11/input.txt")
-	lines := r.Lines()
-	conns := parse(lines)
+func Part2(input string) string {
+	lines := parse.Lines(input)
+
+	conns := parseConns(lines)
 	start := Node{"svr", false, false}
 	cache := make(map[Node]int)
 
-	return countPathsPart2(conns, start, cache)
+	return strconv.Itoa(countPathsPart2(conns, start, cache))
 }
 
-func parse(lines []string) map[string][]string {
+func init() {
+	const year, day = 2025, 11
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
+}
+
+func parseConns(lines []string) map[string][]string {
 	conns := make(map[string][]string)
 
 	for _, l := range lines {
