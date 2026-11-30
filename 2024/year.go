@@ -1,3 +1,4 @@
+// Package year2024 registers all Advent of Code 2024 solutions with the registry.
 package year2024
 
 import (

@@ -1,3 +1,4 @@
+// Package day01 solves Advent of Code 2024, Day 1.
 package day01
 
 import (

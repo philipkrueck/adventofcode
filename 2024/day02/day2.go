@@ -1,4 +1,4 @@
-// Package day02 implements the solutions to day 2 of advent of code 2024
+// Package day02 solves Advent of Code 2024, Day 2.
 package day02
 
 import (

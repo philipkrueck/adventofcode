@@ -1,4 +1,4 @@
-// Package day03 implements the solutions to day 3 of advent of code 2024
+// Package day03 solves Advent of Code 2024, Day 3.
 package day03
 
 import (
