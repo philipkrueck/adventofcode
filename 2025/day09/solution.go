@@ -1,35 +1,44 @@
-package day9
+// Package day09 solves Advent of Code 2025, Day 9.
+package day09
 
 import (
-	"fmt"
+	_ "embed"
 	"math"
 	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 type Point struct {
 	X, Y int
 }
 
-func Part1() int {
-	r := lines.NewReader("day9/input.txt")
-	lines := r.Lines()
-	points := parse(lines)
+func Part1(input string) string {
+	lines := parse.Lines(input)
+	points := parsePoints(lines)
 
-	return largestArea(points)
+	return strconv.Itoa(largestArea(points))
 }
 
-func Part2() int {
-	r := lines.NewReader("day9/input.txt")
-	lines := r.Lines()
-	points := parse(lines)
+func Part2(input string) string {
+	lines := parse.Lines(input)
+	points := parsePoints(lines)
 
-	return largestAllowedArea(points)
+	return strconv.Itoa(largestAllowedArea(points))
 }
 
-func parse(lines []string) []Point {
+func init() {
+	const year, day = 2025, 9
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
+}
+
+func parsePoints(lines []string) []Point {
 	points := make([]Point, len(lines))
 	for i, line := range lines {
 		parts := strings.Split(line, ",")
@@ -140,7 +149,7 @@ func findOuterArea(points []Point) map[Point]bool {
 		currDir := determineDir(a, b)
 		nextDir := determineDir(b, c)
 
-		fmt.Printf("%v -> %v: %v\n", a, b, sPrintDir(currDir))
+		// fmt.Printf("%v -> %v: %v\n", a, b, sPrintDir(currDir))
 
 		for _, p := range outerBetween(a, b, currDir, nextDir) {
 			outer[p] = true
