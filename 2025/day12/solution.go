@@ -1,19 +1,34 @@
+// Package day12 solves Advent of Code 2025, Day 12.
 package day12
 
 import (
+	_ "embed"
 	"strconv"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
+
+//go:embed input.txt
+var rawInput string
 
 // Based on Reddit comment: https://www.reddit.com/r/adventofcode/comments/1pkjynl/2025_day_12_day_12_solutions/
 
-func Part1() int {
-	r := lines.NewReader("2025/day12/input.txt")
-	lines := r.Lines()
-	input := parse(lines)
+func Part1(input string) string {
+	lines := parse.Lines(input)
+	in := parseInput(lines)
 
-	return countFit(input)
+	return strconv.Itoa(countFit(in))
+}
+
+func Part2(input string) string {
+	return "none"
+}
+
+func init() {
+	const year, day = 2025, 12
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 func countFit(input Input) (count int) {
@@ -54,18 +69,18 @@ func countPresents(lines []string, startIdx, endIdx int) (counts int) {
 	return
 }
 
-func parse(lines []string) Input {
+func parseInput(lines []string) Input {
 	presents := [6]Present{
 		{countPresents(lines, 1, 4)},
-		{countPresents(lines, 6, 9)},
-		{countPresents(lines, 11, 14)},
-		{countPresents(lines, 16, 19)},
+		{countPresents(lines, 5, 8)},
+		{countPresents(lines, 9, 12)},
+		{countPresents(lines, 13, 16)},
+		{countPresents(lines, 17, 20)},
 		{countPresents(lines, 21, 24)},
-		{countPresents(lines, 26, 29)},
 	}
 
 	treeAreas := []TreeArea{}
-	for l := 30; l < 1030; l++ {
+	for l := 24; l < len(lines); l++ {
 		treeAreas = append(treeAreas, parseTreeArea(lines[l]))
 	}
 
