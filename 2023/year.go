@@ -1,3 +1,4 @@
+// Package year2023 registers all Advent of Code 2023 solutions with the registry.
 package year2023
 
 import (
