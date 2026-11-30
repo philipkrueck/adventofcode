@@ -1,4 +1,4 @@
-// Package day03 implements 2018 day 3 of Advent of Code
+// Package day03 solves Advent of Code 2018, Day 3.
 package day03
 
 import (
