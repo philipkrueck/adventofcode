@@ -1,4 +1,5 @@
-package day3
+// Package day03 solves Advent of Code 2025, Day 3.
+package day03
 
 import (
 	_ "embed"
