@@ -1,3 +1,4 @@
+// Package year2021 registers all Advent of Code 2021 solutions with the registry.
 package year2021
 
 import (

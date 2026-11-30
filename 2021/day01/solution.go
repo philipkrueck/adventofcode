@@ -1,4 +1,4 @@
-// Package day01 implements 2021 day x of Advent of Code
+// Package day01 solves Advent of Code 2021, Day 1.
 package day01
 
 import (
