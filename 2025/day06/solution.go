@@ -1,20 +1,39 @@
-package day6
+// Package day06 solves Advent of Code 2025, Day 6.
+package day06
 
 import (
+	_ "embed"
 	"fmt"
 	"strconv"
 	"strings"
 
-	"github.com/philipkrueck/adventofcode/lines"
+	"github.com/philipkrueck/adventofcode/internal/parse"
+	"github.com/philipkrueck/adventofcode/internal/registry"
 )
 
-func Part1() int {
-	r := lines.NewReader("day6/input.txt")
-	lines := r.Lines()
+//go:embed input.txt
+var rawInput string
+
+func Part1(input string) string {
+	lines := parse.Lines(input)
 
 	grid, ops := parseLines(lines)
 
-	return operateColumns(grid, ops)
+	return strconv.Itoa(operateColumns(grid, ops))
+}
+
+func Part2(input string) string {
+	lines := parse.Lines(input)
+
+	grid, ops := parseToGridOps(lines)
+
+	return strconv.Itoa(operateGrid(grid, ops))
+}
+
+func init() {
+	const year, day = 2025, 6
+	registry.Register(year, day, 1, Part1, rawInput)
+	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 func parseLines(lines []string) ([][]int, []Op) {
@@ -87,16 +106,7 @@ func operateColumns(grid [][]int, operations []Op) int {
 	return total
 }
 
-func Part2() int {
-	r := lines.NewReader("day6/input.txt")
-	lines := r.Lines()
-
-	grid, ops := parse(lines)
-
-	return operateGrid(grid, ops)
-}
-
-func parse(lines []string) ([][][]int, []Op) {
+func parseToGridOps(lines []string) ([][][]int, []Op) {
 	grid := [][][]int{}
 	lastIdx := len(lines) - 1
 	opsLine := lines[lastIdx]
