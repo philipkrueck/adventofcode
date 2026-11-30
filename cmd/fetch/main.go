@@ -19,7 +19,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	year, day := 2020, 2
+	year, day := 2026, 1
 	url := fmt.Sprintf("%s/%d/day/%d/input", baseURL, year, day)
 
 	req, err := http.NewRequest("GET", url, nil)

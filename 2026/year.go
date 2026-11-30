@@ -1,0 +1,6 @@
+// Package year2026 registers all Advent of Code 2026 solutions with the registry.
+package year2026
+
+import (
+	_ "github.com/philipkrueck/adventofcode/2026/day01"
+)

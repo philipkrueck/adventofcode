@@ -19,6 +19,7 @@ import (
 	_ "github.com/philipkrueck/adventofcode/2023"
 	_ "github.com/philipkrueck/adventofcode/2024"
 	_ "github.com/philipkrueck/adventofcode/2025"
+	_ "github.com/philipkrueck/adventofcode/2026"
 	"github.com/philipkrueck/adventofcode/internal/registry"
 )
 
@@ -42,7 +43,7 @@ func main() {
 }
 
 func runAllDays(year int) {
-	for d := 1; d <= 3; d++ {
+	for d := 1; d <= 12; d++ {
 		runOneDay(year, d, 0)
 	}
 }
