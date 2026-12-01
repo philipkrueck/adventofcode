@@ -3,11 +3,30 @@ package day01
 import "testing"
 
 func TestPart1(t *testing.T) {
-	t.Skip("skipping...")
 	tests := []struct {
 		in, want string
 	}{
-		{"", ""},
+		{`57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76`, "186276"},
 	}
 
 	for _, tt := range tests {
