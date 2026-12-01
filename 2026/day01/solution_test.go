@@ -2,11 +2,7 @@ package day01
 
 import "testing"
 
-func TestPart1(t *testing.T) {
-	tests := []struct {
-		in, want string
-	}{
-		{`57
+const example = `57
 57
 55
 57
@@ -26,29 +22,22 @@ func TestPart1(t *testing.T) {
 76
 43
 43
-76`, "186276"},
-	}
+76`
 
-	for _, tt := range tests {
-		t.Run(tt.in, func(t *testing.T) {
-			if got := Part1(tt.in); got != tt.want {
-				t.Errorf("got: %q; want: %q", got, tt.want)
-			}
-		})
-	}
-}
-
-func TestPart2(t *testing.T) {
-	t.Skip("skipping...")
+func TestSolve(t *testing.T) {
 	tests := []struct {
-		in, want string
+		name string
+		fn   func(string) string
+		in   string
+		want string
 	}{
-		{"", ""},
+		{"part1/example", Part1, example, "186276"},
+		{"part2/example", Part2, example, "193050"},
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.in, func(t *testing.T) {
-			if got := Part2(tt.in); got != tt.want {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.fn(tt.in); got != tt.want {
 				t.Errorf("got: %q; want: %q", got, tt.want)
 			}
 		})

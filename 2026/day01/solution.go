@@ -2,7 +2,10 @@
 package day01
 
 import (
+	"cmp"
 	_ "embed"
+	"maps"
+	"slices"
 	"strconv"
 
 	"github.com/philipkrueck/adventofcode/internal/parse"
@@ -13,12 +16,33 @@ import (
 var rawInput string
 
 func init() {
-	const day, year = 1, 2026
+	const year, day = 2026, 1
 	registry.Register(year, day, 1, Part1, rawInput)
 	registry.Register(year, day, 2, Part2, rawInput)
 }
 
 func Part1(input string) string {
+	ids := idsByFreq(input)
+	return strconv.Itoa(product(ids[len(ids)-3:]))
+}
+
+func Part2(input string) string {
+	ids := idsByFreq(input)
+	return strconv.Itoa(product(ids[:3]))
+}
+
+func idsByFreq(input string) []int {
+	freqs := idFreqs(input)
+
+	ids := slices.Collect(maps.Keys(freqs))
+	slices.SortFunc(ids, func(a, b int) int {
+		return cmp.Compare(freqs[a], freqs[b])
+	})
+
+	return ids
+}
+
+func idFreqs(input string) map[int]int {
 	freqs := make(map[int]int)
 
 	for line := range parse.LinesSeq(input) {
@@ -29,33 +53,13 @@ func Part1(input string) string {
 		freqs[num]++
 	}
 
-	var (
-		k1 int
-		k2 int
-		k3 int
-		v1 int
-		v2 int
-		v3 int
-	)
-
-	for id, freq := range freqs {
-		if freq > v1 {
-			v3, v2, v1 = v2, v1, freq
-			k3, k2, k1 = k2, k1, id
-		} else if freq > v2 {
-			v3, v2 = v2, freq
-			k3, k2 = k2, id
-		} else if freq > v3 {
-			v3 = freq
-			k3 = id
-		}
-	}
-
-	return strconv.Itoa(k1 * k2 * k3)
+	return freqs
 }
 
-// How to sort a map by the values
-
-func Part2(input string) string {
-	return ""
+func product(s []int) int {
+	p := 1
+	for _, v := range s {
+		p *= v
+	}
+	return p
 }
