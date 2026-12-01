@@ -11,7 +11,7 @@ import (
 var rawInput string
 
 func init() {
-	const day, year = -1, 2026
+	const year, day = 2026, -1
 	registry.Register(year, day, 1, Part1, rawInput)
 	registry.Register(year, day, 2, Part2, rawInput)
 }

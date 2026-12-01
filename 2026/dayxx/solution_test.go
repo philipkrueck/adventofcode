@@ -2,34 +2,22 @@ package dayxx
 
 import "testing"
 
-func TestPart1(t *testing.T) {
-	t.Skip("skipping...")
+const example = ``
+
+func TestSolve(t *testing.T) {
 	tests := []struct {
-		in, want string
+		name string
+		fn   func(string) string
+		in   string
+		want string
 	}{
-		{"", ""},
+		{"part1/example", Part1, example, "X"},
+		// {"part2/example", Part2, example, "X"},
 	}
 
 	for _, tt := range tests {
-		t.Run(tt.in, func(t *testing.T) {
-			if got := Part1(tt.in); got != tt.want {
-				t.Errorf("got: %q; want: %q", got, tt.want)
-			}
-		})
-	}
-}
-
-func TestPart2(t *testing.T) {
-	t.Skip("skipping...")
-	tests := []struct {
-		in, want string
-	}{
-		{"", ""},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.in, func(t *testing.T) {
-			if got := Part2(tt.in); got != tt.want {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.fn(tt.in); got != tt.want {
 				t.Errorf("got: %q; want: %q", got, tt.want)
 			}
 		})
