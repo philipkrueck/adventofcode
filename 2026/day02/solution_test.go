@@ -2,8 +2,6 @@ package day02
 
 import "testing"
 
-const example = ``
-
 func TestSolve(t *testing.T) {
 	tests := []struct {
 		name string
@@ -15,7 +13,10 @@ func TestSolve(t *testing.T) {
 		{"part1/example2", Part1, "roygbv", "11"},
 		{"part1/example3", Part1, "vbgyor", "30"},
 		{"part1/example4", Part1, "vvvvvv", "35"},
-		// {"part2/example", Part2, example, "X"},
+		{"part2/example1", Part2, "rybryb", "32"},
+		{"part2/example2", Part2, "rvvvbg", "33"},
+		{"part2/example3", Part2, "groovyyoyo", "55"},
+		{"part2/example4", Part2, "roygbvroygbvroygbv", "103"},
 	}
 
 	for _, tt := range tests {
