@@ -1,6 +1,6 @@
 module github.com/philipkrueck/adventofcode
 
-go 1.26
+go 1.27
 
 require golang.design/x/clipboard v0.7.1
 
