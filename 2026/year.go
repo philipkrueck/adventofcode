@@ -5,4 +5,5 @@ import (
 	_ "github.com/philipkrueck/adventofcode/2026/day01"
 	_ "github.com/philipkrueck/adventofcode/2026/day02"
 	_ "github.com/philipkrueck/adventofcode/2026/day03"
+	_ "github.com/philipkrueck/adventofcode/2026/day04"
 )
