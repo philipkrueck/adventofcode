@@ -10,8 +10,8 @@ type Point struct {
 }
 
 var (
-	UnitUp    = Point{Y: 1}
-	UnitDown  = Point{Y: -1}
+	UnitDown  = Point{Y: 1}
+	UnitUp    = Point{Y: -1}
 	UnitRight = Point{X: 1}
 	UnitLeft  = Point{X: -1}
 )
@@ -22,6 +22,10 @@ func (p Point) String() string {
 
 func (p Point) Add(q Point) Point {
 	return Point{p.X + q.X, p.Y + q.Y}
+}
+
+func (p Point) Sub(q Point) Point {
+	return Point{p.X - q.X, p.Y - q.Y}
 }
 
 func (p Point) Scale(f int) Point {

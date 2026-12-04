@@ -81,7 +81,7 @@ func abs(n int) int {
 func pos(n int) (p geom.Point) {
 	curr := 1
 
-	dirs := []geom.Point{geom.UnitRight, geom.UnitUp, geom.UnitLeft, geom.UnitDown}
+	dirs := []geom.Point{geom.UnitRight, geom.UnitDown, geom.UnitLeft, geom.UnitUp}
 
 	dir := 0
 	for turn := 0; curr < n; turn++ {
@@ -106,7 +106,7 @@ func larger(n int) int {
 	p := geom.Point{}
 	grid := map[geom.Point]int{p: 1}
 
-	dirs := []geom.Point{geom.UnitRight, geom.UnitUp, geom.UnitLeft, geom.UnitDown}
+	dirs := []geom.Point{geom.UnitRight, geom.UnitDown, geom.UnitLeft, geom.UnitUp}
 	adj := []geom.Point{
 		{X: -1, Y: 1},
 		{X: 0, Y: 1},
