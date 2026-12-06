@@ -3,7 +3,6 @@ package day05
 
 import (
 	_ "embed"
-	"math"
 	"strconv"
 	"strings"
 
@@ -22,106 +21,121 @@ func init() {
 type ApplyBtn func(val int) int
 
 func Part1(input string) string {
-	buttons := parseButtons(input)
+	buttons := parseBtns(input)
 
-	numbers := map[int]bool{0: true}
+	seen := map[int]bool{0: true}
 
-	for _, btn := range buttons {
-		numbers[btn(0)] = true
-	}
+	for _, press1 := range buttons {
+		after1 := press1(0)
+		seen[after1] = true
 
-	for _, btn := range buttons {
-		for _, btn2 := range buttons {
-			numbers[btn2(btn(0))] = true
-		}
-	}
+		for _, press2 := range buttons {
+			after2 := press2(after1)
+			seen[after2] = true
 
-	for _, btn := range buttons {
-		for _, btn2 := range buttons {
-			for _, btn3 := range buttons {
-				numbers[btn3(btn2(btn(0)))] = true
+			for _, press3 := range buttons {
+				seen[press3(after2)] = true
 			}
 		}
 	}
 
-	val := 0
-	for k := range numbers {
-		val += k
+	sum := 0
+	for val := range seen {
+		sum += val
 	}
 
-	return strconv.Itoa(val)
+	return strconv.Itoa(sum)
 }
 
 func Part2(input string) string {
-	return ""
+	buttons := parseBtns(input)
+
+	queue := []int{0}
+	visited := map[int]bool{0: true}
+
+	for len(queue) > 0 {
+		val := queue[0]
+		queue = queue[1:]
+
+		for _, press := range buttons {
+			next := press(val)
+			if visited[next] {
+				continue
+			}
+
+			visited[next] = true
+			queue = append(queue, next)
+		}
+	}
+
+	sum := 0
+	for val := range visited {
+		sum += val
+	}
+
+	return strconv.Itoa(sum)
 }
 
-func parseButtons(input string) []ApplyBtn {
-	btnCount := strings.Count(input, "[")
+func mustAtoi(s string) int {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		panic(err)
+	}
+	return n
+}
 
-	buttons := make([]ApplyBtn, 0, btnCount)
+func parseBtns(input string) []ApplyBtn {
+	tokens := strings.Fields(input)
+	buttons := make([]ApplyBtn, 0, len(tokens))
 
-	for btnStr := range strings.SplitSeq(strings.TrimSpace(input), " ") {
-		a := btnStr[1 : len(btnStr)-1]
-
-		if a[0] == '*' {
-			n, err := strconv.Atoi(a[1:])
-			if err != nil {
-				panic(err)
-			}
-			buttons = append(buttons, func(val int) int {
-				return multiply(val, n)
-			})
-			continue
-		}
-
-		if a[0] == '/' {
-			n, err := strconv.Atoi(a[1:])
-			if err != nil {
-				panic(err)
-			}
-			buttons = append(buttons, func(val int) int {
-				return divide(val, n)
-			})
-			continue
-		}
-
-		if strings.Contains(a, "->") {
-			p, _ := strconv.Atoi(strings.Split(a, "->")[0])
-			q, _ := strconv.Atoi(strings.Split(a, "->")[1])
-
-			buttons = append(buttons, func(val int) int {
-				return replace(val, p, q)
-			})
-
-			continue
-		}
-
-		if a == "bksp" {
-			buttons = append(buttons, func(val int) int {
-				return backspace(val)
-			})
-			continue
-		}
-
-		if a == "oct" {
-			buttons = append(buttons, func(val int) int {
-				return octal(val)
-			})
-			continue
-		}
-
-		p, _ := strconv.Atoi(a)
-		buttons = append(buttons, func(val int) int {
-			return push(val, p)
-		})
-
+	for _, token := range tokens {
+		buttons = append(buttons, parseBtn(token))
 	}
 
 	return buttons
 }
 
-func bounds(start, updated int) int {
+func parseBtn(token string) ApplyBtn {
+	a := token[1 : len(token)-1]
+
+	if a[0] == '*' {
+		n := mustAtoi(a[1:])
+		return func(val int) int {
+			return multiply(val, n)
+		}
+	}
+
+	if a[0] == '/' {
+		n := mustAtoi(a[1:])
+		return func(val int) int {
+			return divide(val, n)
+		}
+	}
+
+	if from, to, ok := strings.Cut(a, "->"); ok {
+		p := mustAtoi(from)
+		q := mustAtoi(to)
+
+		return func(val int) int {
+			return replace(val, p, q)
+		}
+	}
+
+	if a == "bksp" {
+		return backspace
+	}
+
+	if a == "oct" {
+		return octal
+	}
+
+	p := mustAtoi(a)
+	return func(val int) int {
+		return push(val, p)
+	}
+}
+
+func apply(start, updated int) int {
 	if updated > 9999 {
 		return start
 	}
@@ -129,48 +143,32 @@ func bounds(start, updated int) int {
 }
 
 func push(start, num int) int {
-	return bounds(start, start*10+num)
+	return apply(start, start*10+num)
 }
 
 func multiply(start, num int) int {
-	return bounds(start, start*num)
+	return apply(start, start*num)
 }
 
 func divide(start, num int) int {
-	return bounds(start, start/num)
+	return apply(start, start/num)
 }
 
-// think if I can find an arithmetic method for this
-func replace(start, num, replace int) int {
-	startStr, numStr, replaceStr := strconv.Itoa(start), strconv.Itoa(num), strconv.Itoa(replace)
-	vStr := strings.ReplaceAll(startStr, numStr, replaceStr)
+func replace(start, from, to int) int {
+	updated := mustAtoi(strings.ReplaceAll(
+		strconv.Itoa(start),
+		strconv.Itoa(from),
+		strconv.Itoa(to),
+	))
 
-	v, err := strconv.Atoi(vStr)
-	if err != nil {
-		panic(err)
-	}
-	return bounds(start, v)
+	return apply(start, updated)
 }
 
 func octal(start int) int {
-	octal := 0
-	i := 0
-	reduced := start
-
-	for {
-		remainder := reduced % 8
-		reduced /= 8
-
-		octal += (remainder * int(math.Pow10(i)))
-
-		if reduced == 0 {
-			break
-		}
-		i++
-	}
-	return bounds(start, octal)
+	digits := strconv.FormatInt(int64(start), 8)
+	return apply(start, mustAtoi(digits))
 }
 
 func backspace(start int) int {
-	return bounds(start, start/10)
+	return apply(start, start/10)
 }

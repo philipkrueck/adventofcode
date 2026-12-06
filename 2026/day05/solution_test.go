@@ -15,6 +15,7 @@ func TestSolve(t *testing.T) {
 		want string
 	}{
 		{"part1/example", Part1, example, "4268"},
+		{"part2/example", Part2, example, "35332647"},
 	}
 
 	for _, tt := range tests {
@@ -28,7 +29,7 @@ func TestSolve(t *testing.T) {
 
 func TestPush(t *testing.T) {
 	tests := []struct {
-		start, val, want int
+		start, digit, want int
 	}{
 		{0, 3, 3},
 		{3, 3, 33},
@@ -36,8 +37,8 @@ func TestPush(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		t.Run(fmt.Sprintf("Push_%v_to_%v", tt.val, tt.start), func(t *testing.T) {
-			if got := push(tt.start, tt.val); got != tt.want {
+		t.Run(fmt.Sprintf("Push_%v_to_%v", tt.digit, tt.start), func(t *testing.T) {
+			if got := push(tt.start, tt.digit); got != tt.want {
 				t.Errorf("got: %v; want: %v", got, tt.want)
 			}
 		})
@@ -46,7 +47,7 @@ func TestPush(t *testing.T) {
 
 func TestMultiply(t *testing.T) {
 	tests := []struct {
-		start, val, want int
+		start, factor, want int
 	}{
 		{0, 11, 0},
 		{123, 11, 1353},
@@ -55,8 +56,8 @@ func TestMultiply(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		t.Run(fmt.Sprintf("Multiply_%v_by_%v", tt.val, tt.start), func(t *testing.T) {
-			if got := multiply(tt.start, tt.val); got != tt.want {
+		t.Run(fmt.Sprintf("Multiply_%v_by_%v", tt.factor, tt.start), func(t *testing.T) {
+			if got := multiply(tt.start, tt.factor); got != tt.want {
 				t.Errorf("got: %v; want: %v", got, tt.want)
 			}
 		})
@@ -65,15 +66,15 @@ func TestMultiply(t *testing.T) {
 
 func TestDivide(t *testing.T) {
 	tests := []struct {
-		start, val, want int
+		start, divisor, want int
 	}{
 		{118, 7, 16},
 		{16, 7, 2},
 	}
 
 	for _, tt := range tests {
-		t.Run(fmt.Sprintf("Divide_%v_by_%v", tt.start, tt.val), func(t *testing.T) {
-			if got := divide(tt.start, tt.val); got != tt.want {
+		t.Run(fmt.Sprintf("Divide_%v_by_%v", tt.start, tt.divisor), func(t *testing.T) {
+			if got := divide(tt.start, tt.divisor); got != tt.want {
 				t.Errorf("got: %v; want: %v", got, tt.want)
 			}
 		})
@@ -82,15 +83,15 @@ func TestDivide(t *testing.T) {
 
 func TestReplace(t *testing.T) {
 	tests := []struct {
-		start, val, replace, want int
+		start, from, to, want int
 	}{
 		{101, 1, 8, 808},
 		{0, 0, 8, 8},
 	}
 
 	for _, tt := range tests {
-		t.Run(fmt.Sprintf("Replace_%v_with_%v", tt.start, tt.val), func(t *testing.T) {
-			if got := replace(tt.start, tt.val, tt.replace); got != tt.want {
+		t.Run(fmt.Sprintf("Replace_%v_with_%v", tt.start, tt.from), func(t *testing.T) {
+			if got := replace(tt.start, tt.from, tt.to); got != tt.want {
 				t.Errorf("got: %v; want: %v", got, tt.want)
 			}
 		})
@@ -124,7 +125,7 @@ func TestBackspace(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		t.Run(fmt.Sprintf("Octal_%v", tt.start), func(t *testing.T) {
+		t.Run(fmt.Sprintf("Backspace_%v", tt.start), func(t *testing.T) {
 			if got := backspace(tt.start); got != tt.want {
 				t.Errorf("got: %v; want: %v", got, tt.want)
 			}
