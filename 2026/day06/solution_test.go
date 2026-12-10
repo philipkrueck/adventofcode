@@ -1,6 +1,10 @@
 package day06
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/philipkrueck/adventofcode/internal/geom"
+)
 
 const example = `7-8
 6-9,8
@@ -10,22 +14,19 @@ const example = `7-8
 3-1
 8-3`
 
-func TestSolve(t *testing.T) {
-	tests := []struct {
-		name string
-		fn   func(string) string
-		in   string
-		want string
-	}{
-		{"part1/example", Part1, example, "6"},
-		// {"part2/example", Part2, example, "X"},
+func TestSolvePart1(t *testing.T) {
+	want := "6"
+	if got := Part1(example); got != want {
+		t.Errorf("got: %q; want: %q", got, want)
 	}
+}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := tt.fn(tt.in); got != tt.want {
-				t.Errorf("got: %q; want: %q", got, tt.want)
-			}
-		})
+func TestSolvePart2(t *testing.T) {
+	const goalNode = 7
+	puzzlePositions := [3]geom.Point{{X: 11, Y: 20}, {X: 10, Y: 22}, {X: 12, Y: 20}}
+	const want = "12,22"
+
+	if got := goalNodePosition(example, puzzlePositions, goalNode); got != want {
+		t.Errorf("got: %q; want: %q", got, want)
 	}
 }

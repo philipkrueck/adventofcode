@@ -7,4 +7,5 @@ import (
 	_ "github.com/philipkrueck/adventofcode/2026/day03"
 	_ "github.com/philipkrueck/adventofcode/2026/day04"
 	_ "github.com/philipkrueck/adventofcode/2026/day05"
+	_ "github.com/philipkrueck/adventofcode/2026/day06"
 )
